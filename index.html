@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Артём и Марина — 3,5 года вместе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #4a3f3a;
+      background: #fdf6f2;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+    section {
+      padding: 90px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      color: #8b6f5e;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: #c9a88a;
+      margin: 0 auto 40px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #fdf6f2 0%, #f5e0d6 100%);
+      position: relative;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(201,168,138,0.18) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(201,168,138,0.14) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #a08a7a;
+      margin-bottom: 20px;
+    }
+    .hero-names {
+      font-size: clamp(3rem, 12vw, 6rem);
+      color: #7a5c4a;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-names .amp {
+      font-style: italic;
+      color: #c9a88a;
+      font-size: 0.8em;
+      display: block;
+      margin: 10px 0;
+    }
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      color: #8b6f5e;
+      margin-top: 20px;
+    }
+    .hero-text {
+      max-width: 520px;
+      margin: 30px auto 0;
+      font-size: 1rem;
+      color: #6b5a4e;
+      font-style: italic;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #a08a7a;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ---------- Обратный отсчёт ---------- */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .countdown-item { min-width: 80px; }
+    .countdown-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: #7a5c4a;
+      line-height: 1;
+    }
+    .countdown-label {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a08a7a;
+      margin-top: 5px;
+    }
+
+    /* ---------- Стихи ---------- */
+    .poem {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #6b5a4e;
+      line-height: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      white-space: pre-line;
+    }
+    .poem-author {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-style: normal;
+      color: #a08a7a;
+      margin-top: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- Фотогалерея ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(139,111,94,0.12);
+      background: #fff;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-placeholder {
+      color: #c9a88a;
+      font-size: 0.9rem;
+      padding: 20px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ---------- Слова о любви ---------- */
+    .love-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 30px rgba(139,111,94,0.08);
+      margin-top: 30px;
+      text-align: left;
+    }
+    .love-card p {
+      margin-bottom: 18px;
+      color: #6b5a4e;
+    }
+    .love-card p:last-child { margin-bottom: 0; }
+    .love-card .highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: #8b6f5e;
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 25px;
+    }
+
+    /* ---------- Подвал ---------- */
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      background: #f5e0d6;
+      color: #8b6f5e;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
+    footer .heart { color: #c9a88a; }
+
+    /* ---------- Анимация появления ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Сердечки ---------- */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floating-hearts span {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(201,168,138,0.25);
+      font-size: 24px;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 60px 16px; }
+      .section-title { font-size: 1.9rem; }
+      .poem { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="hearts"></div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <p class="hero-subtitle">3,5 года вместе</p>
+    <h1 class="hero-names">
+      Артём
+      <span class="amp">&amp;</span>
+      Марина
+    </h1>
+    <p class="hero-date">17 · 06 · 2023</p>
+    <p class="hero-text">Каждый день с тобой — это маленькое чудо. Спасибо, что ты рядом.</p>
+    <p class="scroll-hint">Прокрутите вниз ↓</p>
+  </header>
+
+  <!-- Обратный отсчёт -->
+  <section class="reveal">
+    <h2 class="section-title">Мы вместе уже</h2>
+    <div class="divider"></div>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item"><div class="countdown-number" id="days">—</div><div class="countdown-label">Дней</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="hours">—</div><div class="countdown-label">Часов</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="minutes">—</div><div class="countdown-label">Минут</div></div>
+      <div class="countdown-item"><div class="countdown-number" id="seconds">—</div><div class="countdown-label">Секунд</div></div>
+    </div>
+  </section>
+
+  <!-- Стихи -->
+  <section class="reveal">
+    <h2 class="section-title">Стихи для тебя</h2>
+    <div class="divider"></div>
+    <div class="poem">Я люблю тебя за то, что ты —
+такая, какая есть.
+За твой смех, за твои глаза,
+за то, что ты рядом здесь.
+
+Три с половиной года —
+не просто цифра в календаре.
+Это утро, кофе, дорога,
+и вечер вдвоём в декабре.</div>
+    <p class="poem-author">— с любовью, Артём</p>
+  </section>
+
+  <!-- Второй стих -->
+  <section class="reveal">
+    <div class="divider"></div>
+    <div class="poem">Ты — мой рассвет, ты — мой закат,
+Ты — тишина и мой уют.
+Когда ты рядом — всё подряд
+Становится светлей, теплей.
+
+И в эти три с половиной года
+Я снова и снова понимаю:
+Любовь — не про слова, а про
+Как ты меня умеешь слушать.</div>
+  </section>
+
+  <!-- Фотогалерея -->
+  <section class="reveal">
+    <h2 class="section-title">Наши моменты</h2>
+    <div class="divider"></div>
+    <p style="color:#6b5a4e; margin-bottom: 10px;">Каждая фотография — история.</p>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="photos/photo1.jpg" alt="Наше фото 1" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 1<br>(photos/photo1.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo2.jpg" alt="Наше фото 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 2<br>(photos/photo2.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo3.jpg" alt="Наше фото 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 3<br>(photos/photo3.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo4.jpg" alt="Наше фото 4" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 4<br>(photos/photo4.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo5.jpg" alt="Наше фото 5" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 5<br>(photos/photo5.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo6.jpg" alt="Наше фото 6" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 6<br>(photos/photo6.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo7.jpg" alt="Наше фото 7" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 7<br>(photos/photo7.jpg)</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="photos/photo8.jpg" alt="Наше фото 8" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>Фото 8<br>(photos/photo8.jpg)</div>'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Слова о любви -->
+  <section class="reveal">
+    <h2 class="section-title">Слова о любви</h2>
+    <div class="divider"></div>
+    <div class="love-card">
+      <p class="highlight">Марина, ты — самое красивое, что случилось со мной.</p>
+      <p>За три с половиной года я понял, что любовь — это не только бабочки в животе. Это ещё и умение молчать вместе, и умение быть рядом, когда тяжело, и умение слушать, когда хочется говорить самому.</p>
+      <p>Ты делаешь меня лучше. Рядом с тобой я хочу быть нежнее, внимательнее, добрее. Ты — мой дом, куда хочется возвращаться. Ты — мой человек, с которым я хочу делить и праздники, и обычные вторники.</p>
+      <p>Спасибо тебе за смех, за поддержку, за то, что ты всегда рядом. Я люблю тебя — и это самое честное, что я знаю.</p>
+    </div>
+  </section>
+
+  <footer>
+    С любовью, <span class="heart">♥</span> Артём
+  </footer>
+
+  <script>
+    const startDate = new Date('2023-06-17T00:00:00');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = now - startDate.getTime();
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const heartsContainer = document.getElementById('hearts');
+    const symbols = ['♥', '♡', '❤'];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement('span');
+      span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (8 + Math.random() * 10) + 's';
+      span.style.animationDelay = Math.random() * 10 + 's';
+      span.style.fontSize = (16 + Math.random() * 20) + 'px';
+      heartsContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
